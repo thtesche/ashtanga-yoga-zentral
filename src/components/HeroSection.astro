@@ -113,8 +113,11 @@ const ui = UI_TEXT[locale];
   }
 
   @media (max-width: 768px) {
+    /* Fluid mobile size: every word of the H1 keeps its own line down to
+       ~320px viewports ("Ashtanga" never splits), ramping up to the old
+       2.5rem cap near the desktop breakpoint. Desktop stays 4rem. */
     .hero-container h1 {
-      font-size: 2.5rem;
+      font-size: clamp(2.25rem, 1.5rem + 2.6vw, 2.5rem);
     }
 
     .hero-actions {
