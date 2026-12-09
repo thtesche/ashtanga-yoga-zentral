@@ -124,4 +124,13 @@ const ui = UI_TEXT[locale];
       flex-direction: column;
     }
   }
+
+  /* Ultra-narrow viewports (<280px, e.g. DevTools responsive checks): the
+     smallest phone size above still leaves "Ashtanga" wider than the
+     available column, so drop to a compact heading there only. */
+  @media (max-width: 280px) {
+    .hero-container h1 {
+      font-size: 1.5rem;
+    }
+  }
 </style>

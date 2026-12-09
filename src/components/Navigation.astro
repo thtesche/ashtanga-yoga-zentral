@@ -353,4 +353,19 @@ const navItems = [
       font-size: 1.25rem;
     }
   }
+
+  /* Ultra-narrow viewports (<280px, e.g. DevTools responsive checks): the
+     logo + wordmark minimum width (80px img + ~87px text) plus the menu
+     button no longer fit next to each other, so drop the wordmark and the
+     image down to a compact mark. From 280px up the full wordmark shows. */
+  @media (max-width: 280px) {
+    .logo-text {
+      display: none;
+    }
+
+    .nav-logo-img {
+      width: 56px;
+      height: 56px;
+    }
+  }
 </style>

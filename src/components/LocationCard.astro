@@ -44,3 +44,13 @@ const MAP_BUTTON_LABELS = {
     )
   }
 </div>
+
+<style>
+  /* Unbreakable address tokens (e.g. "(3.Hinterhof),") must not widen the
+     card beyond narrow viewports; anywhere also shrinks the intrinsic min
+     content, and only kicks in when a token cannot fit on its own line, so
+     normal widths are unaffected. */
+  .location-card p {
+    overflow-wrap: anywhere;
+  }
+</style>

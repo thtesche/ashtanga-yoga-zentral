@@ -230,7 +230,9 @@ main {
 
 .footer-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  /* min(250px, 100%) keeps the track from overflowing viewports narrower
+     than 250px + padding; wider screens keep the 250px minimum. */
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 3rem;
   margin-bottom: 3rem;
 }
@@ -331,6 +333,36 @@ main {
 }
 
 /* Accessibility: respect prefers-reduced-motion */
+/* Ultra-narrow viewports (<280px, e.g. DevTools responsive checks): shrink
+   container/surface paddings and heading sizes so cards, buttons and
+   headings keep fitting inside the viewport instead of forcing horizontal
+   overflow. At realistic widths (>=281px) nothing changes. */
+@media (max-width: 280px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .surface {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  .btn {
+    padding: 0.6rem 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

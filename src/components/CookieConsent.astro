@@ -72,6 +72,10 @@ const t = i18nData[currentLang].cookieConsent;
   .cookie-consent-actions {
     display: flex;
     gap: 1rem;
+    /* Stack the two buttons on very narrow viewports instead of pushing
+       the banner wider than the viewport. */
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .btn-accept,

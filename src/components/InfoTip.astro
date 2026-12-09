@@ -53,14 +53,16 @@ const { tip } = Astro.props;
     width: 180px;
     text-align: center;
     line-height: 1.4;
-    opacity: 0;
+    /* Not just opacity: 0 — a laid-out hidden bubble (180px wide, centered
+       on the marker) sticks out of narrow viewports and adds horizontal
+       scrollable overflow. display: none keeps it out of layout entirely. */
+    display: none;
     pointer-events: none;
-    transition: opacity 0.2s;
     z-index: 1000;
   }
 
   .info-tip:hover::after,
   .info-tip:focus::after {
-    opacity: 1;
+    display: block;
   }
 </style>
