@@ -33,7 +33,9 @@ const { cards = [] } = Astro.props;
 <style>
   .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* min(200px, 100%) keeps the track inside viewports narrower than
+       200px + padding; wider screens keep the 200px minimum. */
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
     gap: 1.5rem;
   }
 </style>

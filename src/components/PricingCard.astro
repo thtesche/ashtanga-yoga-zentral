@@ -47,6 +47,9 @@ const { title, price, tooltip } = Astro.props;
     justify-content: center;
     gap: 0.35rem;
     flex-shrink: 0;
+    /* Let the info tip wrap below the title on very narrow cards instead
+       of forcing the card wider than the viewport. */
+    flex-wrap: wrap;
   }
 
   .price {

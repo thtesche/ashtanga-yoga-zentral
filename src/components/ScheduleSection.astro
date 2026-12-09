@@ -100,6 +100,9 @@ const schedule = SCHEDULES[locale];
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    /* Let the badge drop below the label on very narrow columns instead
+       of widening the surface beyond the viewport. */
+    flex-wrap: wrap;
   }
 
   .badge {

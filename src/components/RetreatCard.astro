@@ -113,6 +113,15 @@ const src = resolveImagePath(image);
     margin-bottom: 1rem;
   }
 
+  /* The card text comes through <slot> (MDX content), which carries no
+     scope attribute — hence :global. Unbreakable tokens must not overflow
+     the card (the card clips with overflow: hidden, so the text would be
+     cut off on very narrow viewports); anywhere only kicks in when a token
+     cannot fit on its own line. */
+  :global(.retreat-content p) {
+    overflow-wrap: anywhere;
+  }
+
   .retreat-content p:last-child {
     margin-bottom: 0;
   }
