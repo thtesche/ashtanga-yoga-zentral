@@ -1,0 +1,62 @@
+---
+/**
+ * Temporary info banner for studio closure periods (e.g. Christmas break).
+ * Meant to be placed at the top of a page, above the hero. Remove from the
+ * MDX files once the dates have passed.
+ *
+ * Fixed UI text per locale, same pattern as HeroSection / ScheduleSection.
+ */
+
+interface Props {
+  /** Locale for UI strings ("en" | "de"). */
+  locale: "en" | "de";
+  /** Override the banner title (defaults to "Christmas Break" / "Weihnachtspause"). */
+  title?: string;
+  /** Override the date range (defaults to 24 Dec – 3 Jan). */
+  dates?: string;
+}
+
+const { locale, title, dates } = Astro.props;
+
+const TEXT = {
+  en: { title: "Christmas Break", dates: "24 December – 3 January" },
+  de: { title: "Weihnachtspause", dates: "24. Dezember – 3. Januar" },
+} as const;
+
+const t = TEXT[locale];
+---
+
+<aside class="closure-banner" role="status">
+  <div class="container closure-banner-inner">
+    <strong class="closure-title">{title ?? t.title}</strong>
+    <span class="closure-dates">{dates ?? t.dates}</span>
+  </div>
+</aside>
+
+<style>
+  .closure-banner {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+    text-align: center;
+    padding: 0.75rem 1rem;
+  }
+
+  .closure-banner-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+  }
+
+  .closure-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .closure-dates {
+    font-weight: 600;
+  }
+</style>
