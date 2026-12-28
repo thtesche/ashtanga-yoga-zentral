@@ -17,7 +17,7 @@ const { locale } = Astro.props;
 
 /** One row of the schedule list. */
 interface ScheduleEntry {
-  /** Row label, e.g. "Monday – Friday". */
+  /** Row label, e.g. "Monday – Thursday". */
   label: string;
   /** Optional badge next to the label, e.g. "monthly". */
   badge?: string;
@@ -30,7 +30,7 @@ const SCHEDULES = {
   en: {
     heading: 'Class Schedule',
     entries: [
-      { label: 'Monday – Friday', time: '6:30 – 9:30 am' },
+      { label: 'Monday – Thursday', time: '6:30 – 9:30 am' },
       { label: 'Led Primary Class', badge: 'monthly', time: '7:00 – 8:30 am' },
       { label: 'Sunday', time: '7:30 – 9:45 am' },
     ],
@@ -38,7 +38,7 @@ const SCHEDULES = {
   de: {
     heading: 'Stundenplan',
     entries: [
-      { label: 'Montag – Freitag', time: '6:30 – 9:30 Uhr' },
+      { label: 'Montag – Donnerstag', time: '6:30 – 9:30 Uhr' },
       { label: 'Led Primary Class', badge: 'monatlich', time: '7:00 – 8:30 Uhr' },
       { label: 'Sonntag', time: '7:30 – 9:45 Uhr' },
     ],
