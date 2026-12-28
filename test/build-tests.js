@@ -450,6 +450,34 @@ for (const page of ldPages) {
   }
 }
 
+// Home page opening hours must match the visible class schedule:
+// Monday–Thursday plus Sunday, no Friday opening.
+for (const page of ldPages.filter((p) => p.name.endsWith("Index"))) {
+  const html = readHTML(page.path);
+  const expectedSpec = {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"],
+    opens: "06:30",
+    closes: "09:30",
+  };
+  const expectedSunday = {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Sunday"],
+    opens: "07:30",
+    closes: "09:45",
+  };
+  const ldBlocks = extractJsonLdBlocks(html)
+    .map(safeParseJson)
+    .filter(Boolean);
+  const studio = ldBlocks.find((b) => b["@type"] === "YogaStudio");
+  assert(
+    studio &&
+      JSON.stringify(studio.openingHoursSpecification) ===
+        JSON.stringify([expectedSpec, expectedSunday]),
+    `${page.name} opening hours: Monday–Thursday and Sunday, no Friday`,
+  );
+}
+
 // Past retreats must not be advertised as scheduled/in-stock events.
 for (const page of ldPages.filter((p) => p.path.includes("retreats"))) {
   const html = readHTML(page.path);
@@ -713,6 +741,7 @@ const schedulePages = [
     html: enIndex,
     label: "EN",
     heading: "Class Schedule",
+    weekdayLabel: "Monday – Thursday",
     weekdayTime: "6:30 – 9:30 am",
     badge: "monthly",
     closedNote: "Closed on",
@@ -721,6 +750,7 @@ const schedulePages = [
     html: deIndex,
     label: "DE",
     heading: "Stundenplan",
+    weekdayLabel: "Montag – Donnerstag",
     weekdayTime: "6:30 – 9:30 Uhr",
     badge: "monatlich",
     closedNote: "Geschlossen an",
@@ -734,6 +764,10 @@ for (const page of schedulePages) {
   assert(
     page.html.includes(page.heading),
     `${page.label}: schedule heading present`,
+  );
+  assert(
+    page.html.includes(page.weekdayLabel),
+    `${page.label}: weekday label present (${page.weekdayLabel})`,
   );
   assert(
     page.html.includes(page.weekdayTime),
