@@ -1,6 +1,4 @@
 ---
-import LocalizedLink from "./LocalizedLink.astro";
-
 /**
  * Class schedule surface: heading and the list of class times.
  *
@@ -23,7 +21,7 @@ interface ScheduleEntry {
   label: string;
   /** Optional badge next to the label, e.g. "monthly". */
   badge?: string;
-  /** Class time, e.g. "6:30 – 9:30 am". Omitted for the closed row. */
+  /** Class time, e.g. "6:30 – 9:30 am". */
   time?: string;
 }
 
@@ -36,7 +34,6 @@ const SCHEDULES = {
       { label: 'Led Primary Class', badge: 'monthly', time: '7:00 – 8:30 am' },
       { label: 'Sunday', time: '7:30 – 9:45 am' },
     ],
-    closedPrefix: 'Closed on',
   },
   de: {
     heading: 'Stundenplan',
@@ -45,7 +42,6 @@ const SCHEDULES = {
       { label: 'Led Primary Class', badge: 'monatlich', time: '7:00 – 8:30 Uhr' },
       { label: 'Sonntag', time: '7:30 – 9:45 Uhr' },
     ],
-    closedPrefix: 'Geschlossen an',
   },
 } as const;
 
@@ -67,13 +63,6 @@ const schedule = SCHEDULES[locale];
         </li>
       ))
     }
-
-    <li>
-      <strong>
-        {schedule.closedPrefix}{' '}
-        <LocalizedLink locale={locale} to="moondays">Moondays</LocalizedLink>
-      </strong>
-    </li>
   </ul>
 </div>
 

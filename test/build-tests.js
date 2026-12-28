@@ -155,15 +155,15 @@ assert(
 console.log("\nNavigation labels:");
 assert(enIndex.includes("About Us"), 'EN nav: "About Us"');
 assert(enIndex.includes("Retreats"), 'EN nav: "Retreats"');
-assert(enIndex.includes("Moondays"), 'EN nav: "Moondays"');
 assert(enIndex.includes("FAQ"), 'EN nav: "FAQ"');
 assert(enIndex.includes("Contact"), 'EN nav: "Contact"');
+assert(!enIndex.includes("Moondays"), "EN home has no Moondays reference");
 
 assert(deIndex.includes("Über uns"), 'DE nav: "Über uns"');
 assert(deIndex.includes("Retreats"), 'DE nav: "Retreats"');
-assert(deIndex.includes("Moondays"), 'DE nav: "Moondays"');
 assert(deIndex.includes("FAQ"), 'DE nav: "FAQ"');
 assert(deIndex.includes("Kontakt"), 'DE nav: "Kontakt"');
+assert(!deIndex.includes("Moondays"), "DE home has no Moondays reference");
 
 // ── Route existence ────────────────────────────────────────────
 console.log("\nRoute existence:");
@@ -172,7 +172,6 @@ const enRoutes = [
   "about/index.html",
   "contact/index.html",
   "retreats/index.html",
-  "moondays/index.html",
   "faq/index.html",
   "legal_notice/index.html",
   "gdpr/index.html",
@@ -182,7 +181,6 @@ const deRoutes = [
   "de/ueber_uns/index.html",
   "de/kontakt/index.html",
   "de/retreats/index.html",
-  "de/moondays/index.html",
   "de/faq/index.html",
   "de/impressum/index.html",
   "de/datenschutz/index.html",
@@ -193,6 +191,12 @@ for (const route of enRoutes) {
 }
 for (const route of deRoutes) {
   assert(fs.existsSync(path.join(DIST, route)), `DE route exists: /${route}`);
+}
+for (const route of ["moondays/index.html", "de/moondays/index.html"]) {
+  assert(
+    !fs.existsSync(path.join(DIST, route)),
+    `Removed route does not exist: /${route}`,
+  );
 }
 
 // ── Sitemap ─────────────────────────────────────────────────────
@@ -227,7 +231,6 @@ if (fs.existsSync(sitemapFile)) {
     "/faq/",
     "/gdpr/",
     "/legal_notice/",
-    "/moondays/",
     "/retreats/",
     "/de/",
     "/de/ueber_uns/",
@@ -235,13 +238,18 @@ if (fs.existsSync(sitemapFile)) {
     "/de/faq/",
     "/de/datenschutz/",
     "/de/impressum/",
-    "/de/moondays/",
     "/de/retreats/",
   ];
   for (const p of sitemapPages) {
     assert(
       sitemap.includes(`${sitemapSite}${p}</loc>`),
       `Sitemap includes page: ${p}`,
+    );
+  }
+  for (const p of ["/moondays/", "/de/moondays/"]) {
+    assert(
+      !sitemap.includes(`${sitemapSite}${p}</loc>`),
+      `Sitemap excludes removed page: ${p}`,
     );
   }
 }
@@ -748,14 +756,12 @@ for (const page of schedulePages) {
     `${page.label}: badge present (${page.badge})`,
   );
   assert(
-    page.html.includes(page.closedNote),
-    `${page.label}: closed note present (${page.closedNote})`,
+    !page.html.includes(page.closedNote),
+    `${page.label}: closed note removed (${page.closedNote})`,
   );
   assert(
-    page.html.includes(
-      `href="${href(page.label === "EN" ? "/moondays" : "/de/moondays")}"`,
-    ),
-    `${page.label}: moondays link localized`,
+    !page.html.includes("moondays"),
+    `${page.label}: no moondays link on home page`,
   );
 }
 
@@ -875,144 +881,6 @@ for (const page of pricingPages) {
       `${page.label}: info-tip scoped styles delivered (data-astro-cid-${cid})`,
     );
   }
-}
-
-// ── Moondays (MoonCalendar component, #23/#24) ───────────────────
-console.log("\nMoondays (MoonCalendar):");
-
-// The MDX pages only call the component — no cards, scripts or CSS imports.
-const moonMdxFiles = [
-  path.join("src", "content", "pages", "moondays.mdx"),
-  path.join("src", "content", "pages", "de", "moondays.mdx"),
-];
-for (const file of moonMdxFiles) {
-  const content = fs.readFileSync(file, "utf-8");
-  assert(content.includes("<MoonCalendar"), `${file} uses <MoonCalendar>`);
-  assert(!content.includes("<script"), `${file} has no inline script`);
-  assert(
-    !content.includes("month-card"),
-    `${file} has no hardcoded month cards`,
-  );
-  assert(!content.includes("moondays.css"), `${file} has no CSS import`);
-}
-
-// Independent expectation of the six-month window at test time (Europe/Berlin).
-function berlinMonthWindow(months = 6) {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Europe/Berlin",
-    year: "numeric",
-    month: "2-digit",
-  }).formatToParts(new Date());
-  const get = (type) => Number(parts.find((p) => p.type === type)?.value);
-  const window = [];
-  let year = get("year");
-  let month = get("month");
-  for (let i = 0; i < months; i++) {
-    window.push({ year, month });
-    month += 1;
-    if (month > 12) {
-      month = 1;
-      year += 1;
-    }
-  }
-  return window;
-}
-const expectedMoonMonths = berlinMonthWindow();
-
-const moonPages = [
-  { rel: "moondays/index.html", locale: "en" },
-  { rel: "de/moondays/index.html", locale: "de" },
-];
-const moonSignatures = [];
-
-for (const page of moonPages) {
-  const html = readHTML(page.rel);
-  const cards = [
-    ...html.matchAll(/data-year="(\d{4})"\s+data-month="(\d{1,2})"/g),
-  ];
-
-  assert(cards.length === 6, `${page.rel} renders exactly six month cards`);
-  assertEqualMonths(
-    cards.map((m) => [Number(m[1]), Number(m[2])]),
-    expectedMoonMonths.map((m) => [m.year, m.month]),
-    `${page.rel} starts with the current month (Europe/Berlin) and spans six months`,
-  );
-
-  // Month heading = localized month name + two-digit year (#23).
-  const labels = cards.map((card) => {
-    const after = html.slice(card.index);
-    const heading = after.match(/<h3[^>]*>([^<]*)<\/h3>/);
-    return heading ? heading[1].trim() : "";
-  });
-  const expectedLabels = expectedMoonMonths.map((m) =>
-    new Intl.DateTimeFormat(page.locale === "de" ? "de-DE" : "en-US", {
-      month: "long",
-      year: "2-digit",
-      timeZone: "UTC",
-    }).format(Date.UTC(m.year, m.month - 1, 1)),
-  );
-  assertEqualMonths(
-    labels,
-    expectedLabels,
-    `${page.rel} headings are month name + two-digit year`,
-  );
-  assert(
-    labels.every((l) => /^\S+ \d{2}$/.test(l)),
-    `${page.rel} every heading ends with a two-digit year`,
-  );
-
-  // Exactly one month is marked as the current one (server-rendered marker).
-  assert(
-    (html.match(/month-card current/g) || []).length === 1,
-    `${page.rel} marks exactly one month as current`,
-  );
-
-  // The client-side re-marking script lives in the component, not the MDX.
-  assert(
-    html.includes("[data-month-card]"),
-    `${page.rel} ships the current-month script from the component`,
-  );
-
-  // Responsive: three months (stacked on phones) below desktop, six on wide
-  // screens, all from the same calculated data (#23).
-  const css = deliveredCSS(html);
-  assert(
-    /nth-child\(n\+4\)\s*\{\s*display:\s*none/.test(css),
-    `${page.rel} hides months four to six on narrow screens`,
-  );
-  assert(
-    /grid-template-columns:\s*minmax\(0,1fr\)/.test(css),
-    `${page.rel} stacks the three visible months in a single column on phones`,
-  );
-  assert(
-    /max-width:\s*85%/.test(css),
-    `${page.rel} keeps the stacked months narrower than the full content width on phones`,
-  );
-  assert(
-    /repeat\(\s*3\s*,/.test(css),
-    `${page.rel} uses three columns (two rows of three) for the six months on wide screens`,
-  );
-
-  // Data basis: icon type + day of month (locale only affects the weekday).
-  const signature = [
-    ...html.matchAll(
-      /<span class="moon-icon (full|new)"[^>]*>[\s\S]*?moon-date"[^>]*>([^<]*)</g,
-    ),
-  ].map((m) => `${m[1]} ${m[2].trim().split(/\s+/).pop()}`);
-  assert(signature.length >= 12, `${page.rel} lists the moon dates`);
-  moonSignatures.push({ rel: page.rel, signature });
-}
-assertEqualMonths(
-  moonSignatures[0].signature,
-  moonSignatures[1].signature,
-  "EN and DE show the same dates for the same moon phases",
-);
-
-/** Compare arrays and report a compact diff on mismatch. */
-function assertEqualMonths(actual, expected, message) {
-  const a = JSON.stringify(actual);
-  const e = JSON.stringify(expected);
-  assert(a === e, `${message} (expected ${e}, got ${a})`);
 }
 
 // ── Summary ─────────────────────────────────────────────────────
