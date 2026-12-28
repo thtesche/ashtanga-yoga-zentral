@@ -13,7 +13,6 @@ export const i18nData: Record<SupportedLocale, any> = {
       home: { path: "", label: "Home" },
       about: { path: "about", label: "About Us" },
       retreats: { path: "retreats", label: "Retreats & Events" },
-      moonDays: { path: "moondays", label: "Moondays" },
       faq: { path: "faq", label: "FAQ" },
       contact: { path: "contact", label: "Contact" },
     },
@@ -39,7 +38,6 @@ export const i18nData: Record<SupportedLocale, any> = {
       home: { path: "", label: "Home" },
       about: { path: "ueber_uns", label: "Über uns" },
       retreats: { path: "retreats", label: "Retreats & Events" },
-      moonDays: { path: "moondays", label: "Moondays" },
       faq: { path: "faq", label: "FAQ" },
       contact: { path: "kontakt", label: "Kontakt" },
     },
@@ -66,7 +64,7 @@ export function getLocalizedLink(locale: string, path: string) {
   // Use Astro's getRelativeLocaleUrl for ALL locales — it computes the
   // correct relative path from the current page, respecting base + i18n
   // routing (prefixDefaultLocale: false). Using raw paths for 'en' caused
-  // relative resolution bugs (e.g. /contact/moondays/ instead of /moondays/).
+  // relative resolution bugs (e.g. /contact/faq/ instead of /faq/).
   if (!path || path === "") {
     // Home: link to locale root
     return getRelativeLocaleUrl(locale, "");

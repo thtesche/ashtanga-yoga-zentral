@@ -68,7 +68,6 @@ src/content/pages/
 ├── faq.mdx            → /faq                 (ID: "faq")
 ├── gdpr.mdx           → /gdpr                (ID: "gdpr")
 ├── legal_notice.mdx   → /legal_notice        (ID: "legal_notice")
-├── moondays.mdx       → /moondays            (ID: "moondays")
 ├── retreats.mdx       → /retreats            (ID: "retreats")
 └── de/                → German pages under /de/
     ├── index.mdx      → /de/                 (ID: "de")
@@ -77,7 +76,6 @@ src/content/pages/
     ├── faq.mdx        → /de/faq              (ID: "de/faq")
     ├── datenschutz.mdx→ /de/datenschutz      (ID: "de/datenschutz")
     ├── impressum.mdx  → /de/impressum        (ID: "de/impressum")
-    ├── moondays.mdx   → /de/moondays         (ID: "de/moondays")
     └── retreats.mdx   → /de/retreats         (ID: "de/retreats")
 ```
 

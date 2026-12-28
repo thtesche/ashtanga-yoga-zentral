@@ -164,7 +164,7 @@ const TEMPLATES: Record<string, (data: PageData) => object> = {
 
 /**
  * Returns the JSON-LD object for a content entry, or `undefined` when the
- * page has no structured data (legal pages, moondays, FAQ — see notes above).
+ * page has no structured data (legal pages, FAQ — see notes above).
  */
 export function getStructuredData(entryId: string, data: PageData) {
   const build = TEMPLATES[entryId];
