@@ -16,18 +16,18 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
-    "@astrojs/sitemap": "^3.7.7",
-    "@fontsource/inter": "^6.0.1",
-    "@fontsource/outfit": "^6.0.0",
-    "astro": "^7.5.3",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/inter": "^6.0.3",
+    "@fontsource/outfit": "^6.0.1",
+    "astro": "^7.5.8",
     "sharp": "^0.35.6",
     "vite": "^8.4.6"
   },
   "devDependencies": {
-    "astrocms": "^0.7.0",
-    "prettier": "^3.10.2",
+    "astrocms": "^0.7.1",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.18"
   },
   "allowScripts": {
     "fsevents@2.3.3": true,
